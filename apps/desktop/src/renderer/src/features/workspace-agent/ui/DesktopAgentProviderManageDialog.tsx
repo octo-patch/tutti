@@ -193,10 +193,6 @@ export function DesktopAgentProviderManageDialog({
           : [...current, pendingAction]
       );
 
-      if (row.primaryActionId === "login") {
-        onOpenChange(false);
-      }
-
       try {
         await agentProviderStatusService.runAction(
           row.provider,
@@ -222,7 +218,7 @@ export function DesktopAgentProviderManageDialog({
         );
       }
     },
-    [agentProviderStatusService, onOpenChange, workbenchHost, workspaceId]
+    [agentProviderStatusService, workbenchHost, workspaceId]
   );
 
   return (
